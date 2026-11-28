@@ -1,1 +1,12 @@
 
+{
+"users": [
+    {
+        "id": 1,
+        "name": "Andriy",
+        "surname":"Moskalenko",
+        "photo_url": "https://picsm.photo/200",
+        "balance": 1500
+    }
+]
+}

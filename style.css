@@ -1,6 +1,8 @@
+/* -----Базові налаштування----- */
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
@@ -11,8 +13,10 @@ main, header {
 header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
+/* -----Головна сторінка (Товари)----- */
 #products-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -38,7 +42,7 @@ header {
 }
 
 .product a {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
     color: #ffffff;
     margin: 5px 0;
 }
@@ -51,23 +55,21 @@ button {
     min-width: 50%;
 }
 
-/* -----Cart----- */
+/* -----Кошик----- */
+#cart {
+    position: relative;
+}
 
 #cart-button {
     background: none;
-    border: none;
+    border: 1px solid #000000;
     border-radius: 50%;
     padding: 5px;
-    border: 1px solid #000000;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: all .5s;
-}
-
-#cart {
-    position: relative;
 }
 
 #cart-button img {
@@ -83,16 +85,6 @@ button {
     background-color: rgb(170, 255, 170);
 }
 
-#cart-products::before {
-    content: '';
-    border: transparent solid 16px;
-    border-bottom: solid #000 16px;
-    position: relative;
-    top: -2.7rem;
-    left: 15.8rem;
-    z-index: -1;
-}
-
 #cart-products {
     border: 1px solid #000;
     border-radius: 0.5rem;
@@ -103,6 +95,17 @@ button {
     position: absolute;
     padding: 10px;
     text-align: left;
+    z-index: 10;
+}
+
+#cart-products::before {
+    content: '';
+    border: transparent solid 16px;
+    border-bottom: solid #000 16px;
+    position: relative;
+    top: -2.7rem;
+    left: 15.8rem;
+    z-index: -1;
 }
 
 .hide { 
@@ -123,8 +126,7 @@ button {
     margin: 0.5rem 0;
 }
 
-/* -----Profile Page----- */
-
+/* -----Сторінка профілю (Profile Page)----- */
 .profile-container {
     display: flex;
     flex-direction: column;
@@ -181,8 +183,7 @@ button {
     border-radius: 1rem;
 }
 
-/* -----Responsive----- */
-
+/* -----Адаптивність (Responsive)----- */
 @media screen and (max-width: 1000px){
     #products-grid, #user-products-grid {
         grid-template-columns: repeat(2, 1fr);

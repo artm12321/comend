@@ -6,6 +6,10 @@
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
+body {
+    background-color: #f4f4f9; /* Додав легкий фон для краси */
+}
+
 main, header {
     margin: 5vh 10vw;
 }
@@ -20,39 +24,54 @@ header {
 #products-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
 .product {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.7);
     padding: 1rem;
     border-radius: 1rem;
     color: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px); /* Картка трохи піднімається при наведенні */
 }
 
 .product-photo {
     max-width: 100px;
-    box-shadow: 0 0 5px #000;
     border-radius: 0.5rem;
     margin: 0.5rem 0;
     background-color: #ffffff;
+    align-self: center;
 }
 
 .product a {
-    font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
-    color: #ffffff;
-    margin: 5px 0;
+    color: #a0d8ff;
+    margin: 10px 0;
+    text-decoration: none;
+}
+
+.product a:hover {
+    text-decoration: underline;
 }
 
 button {
     cursor: pointer;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     border-radius: 10px;
     border: none;
-    min-width: 50%;
+    padding: 8px 15px;
+    background-color: #e0e0e0;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #ffffff;
 }
 
 /* -----Кошик----- */
@@ -62,71 +81,89 @@ button {
 
 #cart-button {
     background: none;
-    border: 1px solid #000000;
-    border-radius: 50%;
+    border: 2px solid #000000;
+    border-radius: 50%; 
     padding: 5px;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: all .5s;
+    transition: all 0.3s;
+    
+    /* Фіксуємо розміри */
+    width: 50px; 
+    height: 50px; 
+    
+    /* Щоб кнопка завжди була клікабельною і над вікном */
+    position: relative;
+    z-index: 10; 
 }
 
 #cart-button img {
-    max-width: 32px;
-    max-height: 32px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; 
 }
 
-#cart-button:hover {
-    background-color: rgb(170, 170, 255);
+#cart-button:hover, #cart-button.active {
+    background-color: rgb(170, 255, 170); /* Світло-зелений при наведенні та кліку */
 }
 
-#cart-button.active {
-    background-color: rgb(170, 255, 170);
-}
-
+/* Випадаюче вікно кошика */
 #cart-products {
-    border: 1px solid #000;
+    border: 1px solid #ccc;
     border-radius: 0.5rem;
     background-color: #fff;
-    top: 59px;
-    right: 0rem;
-    left: -16rem;
     position: absolute;
-    padding: 10px;
-    text-align: left;
-    z-index: 10;
+    top: 60px; /* Відступ від кнопки */
+    right: 0;
+    width: 300px; /* Фіксована ширина, щоб не ламалося */
+    padding: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 5; /* Нижче ніж кнопка */
 }
 
+/* Трикутник зверху */
 #cart-products::before {
     content: '';
-    border: transparent solid 16px;
-    border-bottom: solid #000 16px;
-    position: relative;
-    top: -2.7rem;
-    left: 15.8rem;
-    z-index: -1;
+    position: absolute;
+    top: -16px;
+    right: 15px; /* Позиціонуємо під кнопкою */
+    border: 8px solid transparent;
+    border-bottom: 8px solid #fff; /* Колір вікна */
 }
 
 .hide { 
-    display: none; 
+    display: none !important; 
 }
 
 #cart-products p {
-    line-height: 2rem;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
 }
 
 #cart-products p img {
-    max-height: 2rem;
-    max-width: 2rem;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
 
 #cart-products button {
-    border: 1px solid #000;
-    margin: 0.5rem 0;
+    margin-top: 10px;
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+}
+
+#cart-products button:hover {
+    background-color: #333;
 }
 
 /* -----Сторінка профілю (Profile Page)----- */
+/* ... (ваші стилі для профілю залишаються без змін) ... */
 .profile-container {
     display: flex;
     flex-direction: column;

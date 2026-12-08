@@ -1,42 +1,55 @@
 let productsGrid = document.getElementById('products-grid');
 let productsArray = [];
-let url = 'http://localhost:3000';
+let url = 'http://localhost:3000'; 
 
 // --- БЛОК РОБОТИ З КОШИКОМ ---
 let cartProd = document.getElementById('cart-products');
+let cartButton = document.getElementById('cart-button');
+let cartWrapper = document.getElementById('cart'); 
 let cart = [];
 
-// Перевіряємо, чи є вже щось у кошику в пам'яті браузера
-if (localStorage.getItem('cart')) {
-    cart = JSON.parse(localStorage.getItem('cart'));
-    drawCartProducts();
-}
+// 1. Відкриття/Закриття кошика по кліку на кнопку
+cartButton.addEventListener('click', function(event) {
+    // Зупиняємо спливання, щоб клік не дійшов до document (інакше він одразу закриється)
+    event.stopPropagation(); 
+    cartProd.classList.toggle('hide');
+    cartButton.classList.toggle('active');
+});
 
-// 1. Функція додавання товару в кошик
+// 2. Закриття кошика по кліку в будь-якому місці екрану
+document.addEventListener('click', function(event) {
+    // Якщо кошик ВІДКРИТИЙ (не має класу hide)
+    if (!cartProd.classList.contains('hide')) {
+        // І якщо клік був зроблений поза кошиком (не по самому вікну)
+        if (!cartWrapper.contains(event.target)) {
+            cartProd.classList.add('hide');
+            cartButton.classList.remove('active');
+        }
+    }
+});
+
+// 3. Додавання в кошик
 function addProductToCart(id) {
-    // Знаходимо товар у загальному масиві за його id
     let product = productsArray.find(function(p) {
         return p.id == id;
     });
     
     if (product) {
         cart.push(product);
-        drawCartProducts(); // Перемальовуємо кошик
-        localStorage.setItem("cart", JSON.stringify(cart)); // Зберігаємо в пам'ять браузера
+        drawCartProducts(); 
+        localStorage.setItem("cart", JSON.stringify(cart)); 
         
-        // Ефект блимання кнопки кошика
-        let cartBtn = document.getElementById('cart-button');
-        cartBtn.classList.add('active');
+        cartButton.classList.add('active');
         setTimeout(function() {
-            cartBtn.classList.remove('active');
+            cartButton.classList.remove('active');
         }, 500);
     }
 }
 
-// 2. Функція відмалювання товарів у кошику + підрахунок суми + кнопка Buy All
+// 4. Малювання кошика
 function drawCartProducts() {
     if (cart.length === 0) {
-        cartProd.innerHTML = 'Cart is empty';
+        cartProd.innerHTML = '<p>Cart is empty</p>';
         return;
     }
     
@@ -46,35 +59,28 @@ function drawCartProducts() {
     cart.forEach(function(p) {
         cartProd.innerHTML += `
             <p>
-                <img src="${p.photo_url}" alt="${p.name}" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;"> 
-                ${p.name} | ${p.price}$
+                <img src="${p.photo_url}" alt="${p.name}"> 
+                <span>${p.name} | ${p.price}$</span>
             </p>
-            <hr>
         `;
         sum += p.price;
     });
     
-    // Додаємо загальну суму та кнопку "Купити все"
     cartProd.innerHTML += `
-        <p><b>Total Price: ${sum}$</b></p>
+        <hr style="margin: 10px 0;">
+        <p><b>Total: ${sum}$</b></p>
         <button onclick="buyAll()">Buy All</button>
     `;
 }
 
-// 3. Функція для кнопки "Купити все" (Buy All)
+// 5. Купити все
 function buyAll() {
-    cart = []; // Очищаємо масив
-    cartProd.innerHTML = 'Money was withdrawn from your credit card'; // Виводимо повідомлення
-    localStorage.setItem("cart", '[]'); // Очищаємо пам'ять браузера
+    cart = []; 
+    cartProd.innerHTML = '<p>Money was withdrawn from your credit card</p>'; 
+    localStorage.setItem("cart", '[]'); 
 }
 
-// 4. Функція відкриття/закриття кошика
-function openCart() {
-    cartProd.classList.toggle('hide');
-}
-// ---------------------------------------------
-
-// ЗАПИТ ДО СЕРВЕРА ЗА ТОВАРАМИ
+// --- ЗАВАНТАЖЕННЯ ТОВАРІВ З СЕРВЕРА ---
 let xhr = new XMLHttpRequest();
 xhr.open('GET', url + '/products');
 xhr.responseType = 'json';
@@ -82,6 +88,12 @@ xhr.responseType = 'json';
 xhr.onload = function() {
     productsArray = xhr.response;
     productsGrid.innerHTML = '';
+
+    // Перевіряємо, чи є збережений кошик при завантаженні сторінки
+    if (localStorage.getItem('cart')) {
+        cart = JSON.parse(localStorage.getItem('cart'));
+        drawCartProducts();
+    }
 
     productsArray.forEach(p => {
         let pElem = document.createElement('div');

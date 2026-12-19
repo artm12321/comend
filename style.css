@@ -1,310 +1,374 @@
-/* -----Базові налаштування----- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f0f2f5; 
-    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #222;
 }
 
 main, header {
-    margin: 2rem 10vw; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid #e0e0e0;
+    padding: 1.5rem 1rem;
 }
 
-h1 {
-    font-size: 2rem;
-    color: #1a1a1a;
-    letter-spacing: 1px;
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
 }
 
-/* -----Головна сторінка (Товари)----- */
+.header-actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
 #products-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
 }
 
 .product {
-    background-color: #ffffff;
-    padding: 1.5rem;
-    border-radius: 1.5rem;
-    color: #333;
+    background: #ffffff;
+    border-radius: 1.2rem;
+    padding: 1.2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid #f0f0f0;
+    gap: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .product:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
 .product-name {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-    color: #000;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a2e;
 }
 
 .product-photo {
     width: 100%;
-    height: 150px;
-    object-fit: contain; 
-    margin: 1rem 0;
-    transition: transform 0.3s ease;
-}
-
-.product:hover .product-photo {
-    transform: scale(1.05); 
+    height: 140px;
+    object-fit: contain;
+    background: #f4f6fb;
+    border-radius: 0.8rem;
+    padding: 0.5rem;
+    margin: 0.3rem 0;
 }
 
 .product-price {
-    font-size: 1.3rem;
-    color: #e74c3c;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #1a1a2e;
+    font-weight: 600;
 }
 
 .product-description {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 1.5rem;
-    flex-grow: 1; 
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.4;
+    flex-grow: 1;
 }
 
 .product a {
-    color: #3498db;
-    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: #3b6ef6;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: color 0.3s;
 }
 
 .product a:hover {
-    color: #2980b9;
     text-decoration: underline;
 }
 
-.product button {
+.product-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.product-actions button {
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 10px;
+    border-radius: 0.6rem;
     border: none;
-    padding: 12px;
-    background-color: #2c3e50;
+    padding: 0.6rem 1rem;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-buy {
+    flex: 1;
+    background: #1a1a2e;
     color: #fff;
-    width: 100%;
-    transition: background-color 0.3s, transform 0.2s;
 }
 
-.product button:hover {
-    background-color: #1a252f;
-    transform: scale(1.02);
+.btn-buy:hover {
+    background: #3b6ef6;
 }
 
-/* -----Кошик----- */
-#cart {
-    position: relative;
-}
-
-#cart-button {
-    background: #ffffff;
-    border: none;
-    border-radius: 50%; 
-    padding: 8px;
-    cursor: pointer;
+.btn-wish {
+    width: 44px;
+    background: #ffe4e6;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: all 0.3s ease;
-    width: 55px; 
-    height: 55px; 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-wish:hover {
+    background: #fecdd3;
+}
+
+#cart, #wishlist {
     position: relative;
-    z-index: 10; 
 }
 
-#cart-button img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain; 
+#cart-button, #wishlist-button {
+    background: #ffffff;
+    border: 1px solid #e2e6ee;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: background 0.2s ease;
 }
 
-#cart-button:hover, #cart-button.active {
-    background-color: #e8f5e9;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+#cart-button img, #wishlist-button img {
+    max-width: 22px;
+    max-height: 22px;
 }
 
-/* --- ВИПРАВЛЕНО: Вікно кошика тепер з білим фоном та чіткою тінню --- */
-#cart-products {
-    border: 1px solid #ddd;
+#cart-button:hover { background: #eef2ff; }
+#wishlist-button:hover { background: #ffeef0; }
+
+#cart-button.active {
+    background: #d1fae5;
+    border-color: #34d399;
+}
+
+#wishlist-button.active {
+    background: #ffe4e6;
+    border-color: #fb7185;
+}
+
+#cart-products, #wishlist-products {
+    border: 1px solid #e2e6ee;
     border-radius: 1rem;
-    background-color: #ffffff; /* Чіткий білий фон */
+    background: #fff;
+    top: 60px;
+    width: 320px;
     position: absolute;
-    top: 65px;
-    right: 0;
-    width: 320px; 
-    padding: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.25); /* Сильніша тінь, щоб відділити від сайту */
-    z-index: 5; 
+    padding: 1rem;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    z-index: 20;
 }
 
-/* Трикутник зверху */
+#cart-products {
+    right: 0;
+}
+
+#wishlist-products {
+    right: 0;
+}
+
 #cart-products::before {
     content: '';
+    border: transparent solid 12px;
+    border-bottom: solid #fff 12px;
     position: absolute;
-    top: -10px;
-    right: 20px; 
-    border: 10px solid transparent;
-    border-bottom: 10px solid #ffffff; /* Колір трикутника такий самий, як фон */
+    top: -24px;
+    right: 14px;
+    z-index: 1;
 }
 
-.hide { 
-    display: none !important; 
+#wishlist-products::before {
+    content: '';
+    border: transparent solid 12px;
+    border-bottom: solid #fff 12px;
+    position: absolute;
+    top: -24px;
+    right: 14px;
+    z-index: 1;
 }
 
-#cart-products p {
-    margin: 10px 0;
+.hide {
+    display: none;
+}
+
+.cart-item, .wish-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    font-size: 0.9rem;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-    color: #333; /* Темний текст */
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eef0f4;
+    font-size: 0.85rem;
+    color: #1a1a2e;
 }
 
-#cart-products p img {
-    width: 40px;
-    height: 40px;
+.cart-item:last-of-type, .wish-item:last-of-type {
+    border-bottom: none;
+}
+
+.cart-item img, .wish-item img {
+    width: 36px;
+    height: 36px;
     object-fit: contain;
-    border-radius: 5px;
-    background: #f9f9f9;
+    background: #f4f6fb;
+    border-radius: 0.5rem;
+    padding: 4px;
+    flex-shrink: 0;
 }
 
-#cart-products button {
-    margin-top: 15px;
-    width: 100%;
-    background-color: #27ae60;
+.cart-item span, .wish-item span {
+    flex: 1;
+    line-height: 1.2;
+}
+
+.btn-buy-mini {
+    border: 1px solid #1a1a2e;
+    background: #1a1a2e;
     color: #fff;
-    border-radius: 8px;
-    padding: 12px;
+    border-radius: 0.4rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-buy-mini:hover {
+    background: #3b6ef6;
+    border-color: #3b6ef6;
+}
+
+.btn-remove {
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    border-radius: 0.5rem;
+    width: 28px;
+    height: 28px;
     font-size: 1rem;
+    line-height: 1;
+    color: #555;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-#cart-products button:hover {
-    background-color: #219150;
+.btn-remove:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fca5a5;
 }
 
-/* -----Сторінка профілю----- */
+.btn-buy-all {
+    width: 100%;
+    margin-top: 0.8rem;
+    padding: 0.6rem;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-buy-all:hover {
+    background: #3b6ef6;
+}
+
 .profile-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 2rem;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
 }
 
 #profile {
-    background: linear-gradient(135deg, #ff7e5f, #feb47b); 
-    padding: 2rem 4rem;
-    text-align: center;
-    border-radius: 1.5rem;
+    background: #1a1a2e;
     color: #fff;
-    box-shadow: 0 10px 20px rgba(255, 126, 95, 0.3);
+    padding: 2rem 3rem;
+    text-align: center;
+    border-radius: 1.2rem;
 }
 
 .profile-img {
     border-radius: 50%;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    width: 10rem;
+    width: 8rem;
+    height: 8rem;
+    object-fit: cover;
     margin: 1rem 0;
-    background-color: #ffffff;
-    border: 4px solid #fff;
+    background: #fff;
 }
 
 .products-link {
     font-size: 1.2rem;
-    color: #333;
+    color: #1a1a2e;
     text-decoration: none;
     font-weight: 600;
-    padding: 10px 20px;
     background: #fff;
-    border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    transition: all 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 0.6rem;
 }
 
 .products-link:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    background: #1a1a2e;
+    color: #fff;
 }
 
 .user-products {
-    position: relative;
     width: 100%;
 }
 
 .user-products h1 {
-    position: absolute;
-    left: 2rem;
-    top: -1rem;
-    color: #333;
-    background: #fff;
-    padding: 5px 15px;
-    border-radius: 20px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: #1a1a2e;
 }
 
 #user-products-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    background-color: #e9ecef;
-    padding: 3rem 2rem 2rem 2rem;
-    gap: 1.5rem;
-    border-radius: 1.5rem;
+    background: #ffffff;
+    padding: 1.5rem;
+    gap: 1rem;
+    border-radius: 1.2rem;
 }
 
-/* -----Адаптивність----- */
-@media screen and (max-width: 1000px){
-    #products-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    #user-products-grid {
+@media screen and (max-width: 1000px) {
+    #products-grid, #user-products-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media screen and (max-width: 600px){
-    main, header {
-        margin: 1rem 5vw;
-    }
+@media screen and (max-width: 600px) {
     #products-grid, #user-products-grid {
         grid-template-columns: 1fr;
     }
-    header h1 {
-        font-size: 1.5rem;
-    }
-    #cart-products {
-        width: 280px;
-        right: -10px;
-    }
+    header h1 { font-size: 1.3rem; }
+    #cart-products, #wishlist-products { width: 260px; }
 }

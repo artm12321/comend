@@ -9,21 +9,28 @@
 <body>
     <header>
         <h1>Robocode Marketplace</h1>
-        <div id="cart">
-            <!-- Прибрали onclick, тепер це робитиме script.js -->
-            <button id="cart-button">
-                <img src="img/cart.png" alt="cart">
-            </button>
-            <div id="cart-products" class="hide">
-                Cart is empty
+        <div class="header-actions">
+            <div id="wishlist">
+                <button id="wishlist-button" onclick="openWishlist()">
+                    <img src="img/heart.png" alt="wishlist">
+                </button>
+                <div id="wishlist-products" class="hide">
+                    Wishlist is empty
+                </div>
+            </div>
+            <div id="cart">
+                <button id="cart-button" onclick="openCart()">
+                    <img src="img/cart.png" alt="cart">
+                </button>
+                <div id="cart-products" class="hide">
+                    Cart is empty
+                </div>
             </div>
         </div>
     </header>
-    
     <main>
         <div id="products-grid"></div>
     </main>
-
     <script src="script.js"></script>
 </body>
 </html>
